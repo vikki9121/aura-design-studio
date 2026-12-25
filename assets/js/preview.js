@@ -319,7 +319,7 @@
     if (!up.enabled()) return keep(item);
     var button = this, label = button.textContent;
     button.disabled = true;
-    button.textContent = "Uploading your photo...";
+    button.textContent = "Adding to cart...";
     showError("");
     var photos = state.slots.map(function (p) { return p.sent || (p.sent = up.send(p.file).catch(function (err) { p.sent = null; throw err; })); });
     photos.push(up.send(snapshot(1000, 0.82)));

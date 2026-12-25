@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Personalised Photo Gifts and Polaroid Prints | Aura Design Studio</title>
+  <meta name="description" content="Photo mugs, key chains, crystals, clocks, clip lights and Polaroid prints made with your pictures. See prices and order on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Personalised Photo Gifts and Polaroid Prints | Aura Design Studio">
+  <meta property="og:description" content="Photo mugs, key chains, crystals, clocks, clip lights and Polaroid prints made with your pictures. See prices and order on WhatsApp.">
+  <meta property="og:image" content="https://vikki9121.github.io/aura-design-studio/assets/images/home/share.jpg">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/images/brand/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <noscript><p class="container py-3">Please turn on JavaScript to see the menu and place orders.</p></noscript>
+  <main id="main">
+    <section class="hero"><div class="container">
+      <h1>Photo gifts</h1>
+      <p class="lead text-muted-aura">Your pictures on frames, mugs, key chains, lights and more.</p>
+      <a class="btn btn-gold" href="#enquiry">Order a gift</a>
+    </div></section>
+    <section class="section section-alt" aria-labelledby="gifts-title"><div class="container">
+      <div class="section-head"><h2 id="gifts-title">Gifts and prices</h2><p>The final price depends on size and design.</p></div>
+      <div class="row g-3 g-lg-4" id="gift-grid"></div>
+    </div></section>
+    <section class="section" id="polaroid" aria-labelledby="polaroid-title"><div class="container"><div class="prose">
+      <h2 id="polaroid-title">Polaroid prints</h2>
+      <p class="text-muted-aura">The more you print, the less each photo costs.</p>
+      <table class="table"><thead><tr><th scope="col">Quantity</th><th scope="col" class="text-end">Price</th></tr></thead><tbody id="polaroid-prices"></tbody></table>
+    </div></div></section>
+    <section class="section section-alt" id="enquiry" aria-labelledby="enquiry-title"><div class="container">
+      <div class="row justify-content-center"><div class="col-lg-8">
+        <div class="section-head"><h2 id="enquiry-title">Order a gift</h2><p>Attach your photos in WhatsApp after sending.</p></div>
+        <form data-enquiry="I would like to order a photo gift." novalidate>
+          <div class="row g-3">
+            <div class="col-sm-6"><label class="form-label" for="f-name" data-label="Your name">Your name</label>
+              <input class="form-control" id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required><div class="invalid-feedback">Enter your name.</div></div>
+            <div class="col-sm-6"><label class="form-label" for="f-phone" data-label="Mobile number">Mobile number</label>
+              <input class="form-control" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="17" required><div class="invalid-feedback">Enter a 10-digit mobile number.</div></div>
+            <div class="col-sm-6"><label class="form-label" for="f-gift" data-label="Item">Item</label>
+              <select class="form-select" id="f-gift" name="gift" required><option value="">Choose an item</option></select><div class="invalid-feedback">Choose an item.</div></div>
+            <div class="col-sm-6"><label class="form-label" for="f-quantity" data-label="Quantity">Quantity</label>
+              <input class="form-control" id="f-quantity" name="quantity" type="number" min="1" max="1000" inputmode="numeric" required><div class="invalid-feedback">Enter how many you need.</div></div>
+            <div class="col-sm-6"><label class="form-label" for="f-date" data-label="Needed by">Needed by <span class="text-muted-aura">(optional)</span></label>
+              <input class="form-control" id="f-date" name="date" type="date"><div class="invalid-feedback">Choose a date from today onwards.</div></div>
+            <div class="col-12"><label class="form-label" for="f-details" data-label="Details">Details <span class="text-muted-aura">(optional)</span></label>
+              <textarea class="form-control" id="f-details" name="details" rows="3" maxlength="500" placeholder="Size, text to print, date needed"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-gold w-100 mt-3">Send on WhatsApp</button>
+        </form>
+        <div class="added mt-3" id="sent" hidden>
+          <p id="sent-note" role="status"></p>
+          <a class="btn btn-gold mb-3" id="open-wa" target="_blank" rel="noopener">Open WhatsApp</a>
+          <label class="form-label d-block" for="message">Your enquiry</label>
+          <textarea class="form-control mb-2" id="message" rows="7" readonly></textarea>
+          <button type="button" class="btn btn-line" id="copy">Copy details</button>
+        </div>
+      </div></div>
+    </div></section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/services.js"></script>
+  <script src="assets/js/forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /cart.html
+Sitemap: https://vikki9121.github.io/aura-design-studio/sitemap.xml

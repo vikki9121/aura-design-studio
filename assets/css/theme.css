@@ -1,0 +1,28 @@
+/* All site colours live in this file. Change them here only. */
+:root {
+  --aura-bg: #0b0b0b;
+  --aura-surface: #161513;
+  --aura-surface-2: #201e1a;
+  --aura-line: #34312a;
+  --aura-line-strong: #77715f; /* form field borders */
+  --aura-gold: #f5b700;
+  --aura-gold-hover: #ffca2c;
+  --aura-gold-soft: rgba(245, 183, 0, 0.14);
+  --aura-gold-rgb: 245, 183, 0;
+  --aura-text: #ffffff;
+  --aura-muted: #bdb8ad;
+  --aura-on-gold: #0b0b0b;
+  --aura-whatsapp: #25d366;
+  --aura-bar: rgba(11, 11, 11, 0.94);
+
+  --aura-font-head: "Sora", system-ui, sans-serif;
+  --aura-font-body: "Inter", system-ui, sans-serif;
+
+  /* Bootstrap overrides */
+  --bs-body-bg: var(--aura-bg);
+  --bs-body-color: var(--aura-text);
+  --bs-border-color: var(--aura-line);
+  --bs-secondary-color: var(--aura-muted);
+  --bs-link-color-rgb: var(--aura-gold-rgb);
+  --bs-link-hover-color-rgb: var(--aura-gold-rgb);
+}

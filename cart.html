@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your Cart | Aura Design Studio</title>
+  <meta name="description" content="Your Aura Design Studio cart.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="icon" href="assets/images/brand/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link href="assets/css/theme.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header"></header>
+  <noscript><p class="container py-3">Please turn on JavaScript to see the menu and place orders.</p></noscript>
+  <main id="main">
+    <section class="section"><div class="container">
+      <h1>Your cart</h1>
+      <div id="empty" class="py-4" hidden>
+        <p class="text-muted-aura">Your cart is empty.</p>
+        <a class="btn btn-gold" href="photo-frames.html">Choose a frame</a>
+      </div>
+      <div id="filled" class="row g-4 g-lg-5" hidden>
+        <div class="col-lg-7">
+          <ul class="list-unstyled" id="lines"></ul>
+          <p class="d-flex justify-content-between fs-5 border-top pt-3"><span>Total</span><strong class="price" id="total" aria-live="polite"></strong></p>
+          <p class="small text-muted-aura">Delivery charges are confirmed on WhatsApp.</p>
+          <button type="button" class="link-btn" id="clear">Clear cart</button>
+        </div>
+        <div class="col-lg-5">
+          <form id="checkout" novalidate>
+            <h2 class="h3">Delivery details</h2>
+              <div class="mb-3"><label class="form-label" for="name">Your name</label>
+                <input class="form-control" id="name" name="name" type="text" autocomplete="name" maxlength="60" required>
+                <div class="invalid-feedback">Enter your name.</div></div>
+              <div class="mb-3"><label class="form-label" for="phone">Mobile number</label>
+                <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="17" required>
+                <div class="invalid-feedback">Enter a 10-digit mobile number.</div></div>
+              <div class="mb-3"><label class="form-label" for="address">Delivery address</label>
+                <input class="form-control" id="address" name="address" type="text" autocomplete="street-address" maxlength="160" required>
+                <div class="invalid-feedback">Enter your address.</div></div>
+              <div class="mb-3"><label class="form-label" for="city">City or town</label>
+                <input class="form-control" id="city" name="city" type="text" autocomplete="address-level2" maxlength="60" required>
+                <div class="invalid-feedback">Enter your city or town.</div></div>
+              <div class="mb-3"><label class="form-label" for="pincode">PIN code</label>
+                <input class="form-control" id="pincode" name="pincode" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{5}" maxlength="6" required>
+                <div class="invalid-feedback">Enter a 6-digit PIN code.</div></div>
+              <div class="mb-3"><label class="form-label" for="note">Note (optional)</label>
+                <textarea class="form-control" id="note" name="note" rows="2" maxlength="300"></textarea></div>
+              <button type="submit" class="btn btn-gold w-100">Order on WhatsApp</button>
+              <p class="small text-muted-aura mt-2">No online payment. Your details go only into your WhatsApp message.</p>
+          </form>
+          <div class="added mt-3" id="sent" hidden>
+            <p id="sent-note" role="status"></p>
+            <a class="btn btn-gold mb-3" id="open-wa" target="_blank" rel="noopener">Open WhatsApp</a>
+            <label class="form-label" for="message">Order details</label>
+            <textarea class="form-control mb-2" id="message" rows="8" readonly></textarea>
+            <button type="button" class="btn btn-line" id="copy">Copy details</button>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>

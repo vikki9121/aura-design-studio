@@ -322,7 +322,7 @@
     button.textContent = "Uploading your photo...";
     showError("");
     var photos = state.slots.map(function (p) { return p.sent || (p.sent = up.send(p.file).catch(function (err) { p.sent = null; throw err; })); });
-    photos.push(up.send(snapshot(1600, 0.85)));
+    photos.push(up.send(snapshot(1000, 0.82)));
     Promise.all(photos).then(function (links) {
       item.preview = links.pop();
       item.links = links;

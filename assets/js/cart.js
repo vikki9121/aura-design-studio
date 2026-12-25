@@ -72,8 +72,8 @@
       var sent = links.length === (i.files || []).length && links.length > 0;
       attach = attach || !sent;
       return (n + 1) + ". " + p.name + "\n   Size: " + A.sizes[i.size].label + ", " + i.orientation +
-        "\n   Quantity: " + i.qty + ", " + U.money(line) + "\n   Photos: " + (sent ? "\n   " + links.join("\n   ") : (i.files || []).join(", ")) +
-        (up.isLink(i.preview) ? "\n   Preview: " + i.preview : "");
+        "\n   Quantity: " + i.qty + ", " + U.money(line) + (up.isLink(i.preview) ? "\n   Preview: " + i.preview : "") +
+        (sent ? "\n   Photo: " + links.join("\n   Photo: ") : "\n   Photos: " + (i.files || []).join(", "));
     });
     var v = function (name) { return form.elements[name].value.trim(); };
     return "Hello " + A.business.name + ", I would like to order:\n\n" + lines.join("\n") +

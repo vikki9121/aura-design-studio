@@ -33,6 +33,13 @@
 
   var isLink = function (url) { return typeof url === "string" && url.indexOf("https://res.cloudinary.com/") === 0; };
 
+  // A short random name keeps the link short and hard to guess.
+  var shortId = function () {
+    return Array.prototype.map.call(window.crypto.getRandomValues(new Uint8Array(8)), function (n) { return (n % 36).toString(36); }).join("");
+  };
+  // https://res.cloudinary.com/<cloud>/<name>.jpg serves the same picture as the long address.
+  var shorten = function (url) { return url.replace(/\/image\/upload\/(v\d+\/)?/, "/"); };
+
   // Accepts a File, Blob or data: URL. Resolves to the photo's web address.
   var send = function (file) {
     var ready = typeof file === "string" ? Promise.resolve(file) : shrink(file);
@@ -40,13 +47,14 @@
       var data = new FormData();
       data.append("file", body);
       data.append("upload_preset", cfg().preset);
+      data.append("public_id", shortId());
       return fetch("https://api.cloudinary.com/v1_1/" + encodeURIComponent(cfg().cloudName) + "/image/upload", { method: "POST", body: data });
     }).then(function (res) {
       if (!res.ok) throw new Error("upload failed");
       return res.json();
     }).then(function (json) {
       if (!isLink(json.secure_url)) throw new Error("upload failed");
-      return json.secure_url;
+      return shorten(json.secure_url);
     });
   };
 

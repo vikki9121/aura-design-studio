@@ -162,7 +162,7 @@
         c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
         URL.revokeObjectURL(url);
         // shrink: original pixels are 1/shrink times the working copy
-        resolve({ img: c, name: file.name, shrink: 1 / shrink, x: 0, y: 0, zoom: 1, turn: 0, tilt: 0 });
+        resolve({ img: c, file: file, name: file.name, shrink: 1 / shrink, x: 0, y: 0, zoom: 1, turn: 0, tilt: 0 });
       };
       img.onerror = function () {
         URL.revokeObjectURL(url);
@@ -315,6 +315,28 @@
       files: state.slots.map(function (p) { return p.name; }),
       thumb: snapshot(360, 0.75)
     };
+    var up = window.AuraUpload;
+    if (!up.enabled()) return keep(item);
+    var button = this, label = button.textContent;
+    button.disabled = true;
+    button.textContent = "Uploading your photo...";
+    showError("");
+    var photos = state.slots.map(function (p) { return p.sent || (p.sent = up.send(p.file).catch(function (err) { p.sent = null; throw err; })); });
+    photos.push(up.send(snapshot(1600, 0.85)));
+    Promise.all(photos).then(function (links) {
+      item.preview = links.pop();
+      item.links = links;
+      keep(item);
+    }, function () {
+      keep(item);
+      showError("Your photo could not be uploaded. It is in your cart: please attach the photo in WhatsApp.");
+    }).then(function () {
+      button.disabled = false;
+      button.textContent = label;
+    });
+  });
+
+  var keep = function (item) {
     try {
       var cart = U.readCart();
       cart.push(item);
@@ -326,7 +348,7 @@
     U.updateCart();
     $("added").hidden = false;
     $("added").scrollIntoView({ block: "center" });
-  });
+  };
 
   layout();
   refresh();

@@ -45,6 +45,10 @@ window.AURA = {
     { image: "assets/images/home/customer-2.jpg", caption: "Friends photo in a textured black frame", quote: "", name: "" }
   ],
 
+  // Photo upload, so customers do not have to attach photos in WhatsApp.
+  // From your Cloudinary account: the cloud name and an UNSIGNED upload preset. Never put an API secret here.
+  upload: { cloudName: "ty0uit5x", preset: "v43pkdhc" },
+
   // Welcome pop-up on the Home page, shown once per visit.
   // offer and code are left empty: fill them ONLY for a real offer, e.g. offer: "10% off collage frames"
   popup: {

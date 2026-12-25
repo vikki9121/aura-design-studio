@@ -14,12 +14,35 @@
   };
   if (date) date.min = today();
 
+  var links = [], pending = 0;
+  if (form.hasAttribute("data-photos") && window.AuraUpload && window.AuraUpload.enabled()) {
+    var box = document.createElement("div");
+    box.className = "col-12";
+    box.innerHTML = '<label class="form-label" for="f-photos">Your photos (optional)</label>' +
+      '<input class="form-control" id="f-photos" type="file" accept="image/*" multiple>' +
+      '<p class="small text-muted-aura mt-1 mb-0" role="status">Photos are uploaded and sent to us as links.</p>';
+    form.querySelector(".row").appendChild(box);
+    var note = box.querySelector("p");
+    box.querySelector("input").addEventListener("change", function () {
+      var files = Array.prototype.slice.call(this.files, 0, 20), failed = 0;
+      this.value = "";
+      pending += files.length;
+      note.textContent = "Uploading...";
+      files.forEach(function (file) {
+        window.AuraUpload.send(file).then(function (url) { links.push(url); }, function () { failed++; }).then(function () {
+          if (--pending) return;
+          note.textContent = links.length + " photo(s) uploaded." + (failed ? " " + failed + " failed: attach those in WhatsApp." : "");
+        });
+      });
+    });
+  }
+
   var message = function () {
     var lines = Array.prototype.filter.call(form.elements, function (el) { return el.name && el.value; }).map(function (el) {
       var value = el.type === "date" ? el.value.split("-").reverse().join("-") : el.value;
       return form.querySelector('label[for="' + el.id + '"]').dataset.label + ": " + value;
     });
-    return "Hello " + A.business.name + ", " + form.getAttribute("data-enquiry") + "\n\n" + lines.join("\n");
+    return "Hello " + A.business.name + ", " + form.getAttribute("data-enquiry") + "\n\n" + lines.join("\n") + (links.length ? "\nPhotos:\n" + links.join("\n") : "");
   };
 
   form.addEventListener("submit", function (e) {
@@ -34,6 +57,7 @@
       form.querySelector(":invalid").focus();
       return;
     }
+    if (pending) return window.alert("Your photos are still uploading. Please wait a moment.");
     var text = message(), link = U.waLink(text), ready = link.indexOf("https://wa.me/") === 0;
     $("sent").hidden = false;
     $("message").value = text;

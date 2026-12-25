@@ -63,19 +63,24 @@
 
   var message = function (form) {
     var sum = 0, sample = false;
+    var attach = false, up = window.AuraUpload;
     var lines = items().map(function (i, n) {
       var p = U.product(i.id), line = p.prices[i.size] * i.qty;
       sum += line;
       sample = sample || p.sample;
+      var links = (i.links || []).filter(up.isLink);
+      var sent = links.length === (i.files || []).length && links.length > 0;
+      attach = attach || !sent;
       return (n + 1) + ". " + p.name + "\n   Size: " + A.sizes[i.size].label + ", " + i.orientation +
-        "\n   Quantity: " + i.qty + ", " + U.money(line) + "\n   Photos: " + (i.files || []).join(", ");
+        "\n   Quantity: " + i.qty + ", " + U.money(line) + "\n   Photos: " + (sent ? "\n   " + links.join("\n   ") : (i.files || []).join(", ")) +
+        (up.isLink(i.preview) ? "\n   Preview: " + i.preview : "");
     });
     var v = function (name) { return form.elements[name].value.trim(); };
     return "Hello " + A.business.name + ", I would like to order:\n\n" + lines.join("\n") +
       "\n\nTotal: " + U.money(sum) + (sample ? " (sample prices, please confirm)" : "") +
       "\n\nName: " + v("name") + "\nPhone: " + v("phone") + "\nAddress: " + v("address") + "\nCity: " + v("city") + " - " + v("pincode") +
       (v("note") ? "\nNote: " + v("note") : "") +
-      "\n\nI will attach my photos and preview here.";
+      (attach ? "\n\nI will attach my photos and preview here." : "");
   };
 
   var form = $("checkout");
@@ -97,7 +102,7 @@
     $("sent").hidden = false;
     $("message").value = text;
     $("sent-note").textContent = ready
-      ? "WhatsApp is opening. Attach your photos there and press send. If it did not open, use the button below."
+      ? "WhatsApp is opening. " + (/I will attach/.test(text) ? "Attach your photos there and press send." : "Press send there.") + " If it did not open, use the button below."
       : "Our WhatsApp number has not been added yet, so copy the order details below.";
     $("open-wa").hidden = !ready;
     if (ready) {

@@ -113,7 +113,10 @@
           c.height = Math.max(1, Math.round(img.naturalHeight * k));
           c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
           URL.revokeObjectURL(url);
-          add({ id: "own", name: file.name, url: c.toDataURL("image/jpeg", 0.85), custom: true });
+          if (add({ id: "own", name: file.name, url: c.toDataURL("image/jpeg", 0.85), custom: true }) && window.AuraUpload.enabled()) {
+            var item = picked[picked.length - 1];
+            item.sending = window.AuraUpload.send(file).then(function (link) { item.link = link; }, function () { /* attach by hand */ });
+          }
           done();
         };
         img.onerror = function () { URL.revokeObjectURL(url); failed.push(file.name); done(); };
@@ -222,7 +225,8 @@
     if (b) { arrange(b.dataset.layout); drawWall(); }
   });
 
-  $("wall-save").addEventListener("click", function () {
+  // The wall as a picture. Throws when the page is opened straight from a folder.
+  var wallImage = function () {
     var W = wallSize(), k = 1600 / W.w, c = document.createElement("canvas");
     c.width = 1600;
     c.height = Math.round(W.h * k);
@@ -230,24 +234,28 @@
     ctx.fillStyle = "#d9d4cb";
     ctx.fillRect(0, 0, c.width, c.height);
     var els = Array.prototype.slice.call(wall.children);
+    els.forEach(function (el, i) {
+      var p = pickedFrom(el), img = el.querySelector("img"), w = SIZES[p.size].w * k, h = SIZES[p.size].h * k;
+      var s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+      ctx.drawImage(img, (img.naturalWidth - w / s) / 2, (img.naturalHeight - h / s) / 2, w / s, h / s, p.x * k, p.y * k, w, h);
+      ctx.fillStyle = "#0b0b0b";
+      ctx.fillRect(p.x * k, p.y * k, 40, 34);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(String(picked.indexOf(p) + 1), p.x * k + 10, p.y * k + 25);
+    });
+    return c.toDataURL("image/jpeg", 0.9);
+  };
+
+  $("wall-save").addEventListener("click", function () {
     try {
-      els.forEach(function (el, i) {
-        var p = pickedFrom(el), img = el.querySelector("img"), w = SIZES[p.size].w * k, h = SIZES[p.size].h * k;
-        var s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-        ctx.drawImage(img, (img.naturalWidth - w / s) / 2, (img.naturalHeight - h / s) / 2, w / s, h / s, p.x * k, p.y * k, w, h);
-        ctx.fillStyle = "#0b0b0b";
-        ctx.fillRect(p.x * k, p.y * k, 40, 34);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 24px sans-serif";
-        ctx.fillText(String(picked.indexOf(p) + 1), p.x * k + 10, p.y * k + 25);
-      });
       var a = document.createElement("a");
-      a.href = c.toDataURL("image/jpeg", 0.9);
+      a.href = wallImage();
       a.download = "aura-wall-layout.jpg";
       document.body.appendChild(a);
       a.click();
       a.remove();
-      $("wall-warning").textContent = "Layout saved. Attach it in WhatsApp with your order.";
+      $("wall-warning").textContent = "Layout saved.";
     } catch (err) {
       // Browsers block saving when the page is opened straight from a folder.
       $("wall-warning").textContent = "This browser cannot save the picture. Take a screenshot of the wall instead.";
@@ -264,20 +272,39 @@
     form.classList.add("was-validated");
     if (!form.checkValidity()) return form.querySelector(":invalid").focus();
     if (!picked.length) return;
+    var up = window.AuraUpload, button = form.querySelector('[type="submit"]'), wantWall = $("want-wall").checked;
+    var waits = picked.map(function (p) { return p.sending; });
+    var layoutLink = "";
+    if (up.enabled() && wantWall) {
+      try {
+        if ($("planner").hidden) $("plan-toggle").click();
+        waits.push(up.send(wallImage()).then(function (link) { layoutLink = link; }, function () { /* attach by hand */ }));
+      } catch (err) { /* picture cannot be made here */ }
+    }
+    // Open WhatsApp at once when nothing is uploading, so phones do not block it.
+    if (!waits.some(Boolean)) return order(name, phone, wantWall, layoutLink);
+    button.disabled = true;
+    Promise.all(waits).then(function () {
+      button.disabled = false;
+      order(name, phone, wantWall, layoutLink);
+    });
+  });
+  var order = function (name, phone, wantWall, layoutLink) {
     var priced = picked.every(function (p) { return S.prices[p.size] != null; });
+    var attach = picked.some(function (p) { return p.custom && !p.link; });
     var text = "Hello " + A.business.name + ", I would like to order these posters:\n\n" +
-      picked.map(function (p, i) { return (i + 1) + ". " + (p.custom ? "My own photo: " : "") + p.name + " (" + p.size + ")"; }).join("\n") +
+      picked.map(function (p, i) { return (i + 1) + ". " + (p.custom ? "My own photo: " : "") + p.name + " (" + p.size + ")" + (p.link ? "\n   " + p.link : ""); }).join("\n") +
       "\n\nTotal: " + (priced ? money(total()) : "please send the price") +
       "\nName: " + name.value + "\nMobile: " + phone.value.trim() +
-      "\n" + ($("want-wall").checked ? "I planned a wall layout (" + $("wall-size").selectedOptions[0].text + "). I will attach the picture." : "No wall layout needed, just the posters.") +
-      (picked.some(function (p) { return p.custom; }) ? "\nI will attach my own photos here." : "");
+      "\n" + (wantWall ? "My wall layout (" + $("wall-size").selectedOptions[0].text + "): " + (layoutLink || "I will attach the picture.") : "No wall layout needed, just the posters.") +
+      (attach ? "\nI will attach my own photos here." : "");
     var link = U.waLink(text), ready = link.indexOf("https://wa.me/") === 0;
     $("sent-posters").hidden = false;
     $("poster-message").value = text;
     $("poster-wa").hidden = !ready;
     if (ready) { $("poster-wa").href = link; window.open(link, "_blank", "noopener"); }
     $("sent-posters").scrollIntoView({ block: "center" });
-  });
+  };
   form.elements.mobile.addEventListener("input", function () { this.setCustomValidity(""); });
 
   changed();

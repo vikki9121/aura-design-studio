@@ -95,7 +95,7 @@
   ].concat([].concat(B.email).map(function (m) { return ["Email", m, "mailto:" + m]; }),
     [].concat(B.instagram).map(function (h) { return ["Instagram", h, "https://www.instagram.com/" + encodeURIComponent(h) + "/"]; }), [
     ["Address", B.address, ""]
-  ]).map(function (c) {
+  ].filter(function (c) { return c[0] !== "Address" || isSet(c[1]); })).map(function (c) {
     var text = esc(c[0] + ": " + c[1]);
     return "<li>" + (isSet(c[1]) && c[2] ? '<a href="' + esc(c[2]) + '">' + text + "</a>" : '<span class="d-inline-block py-2">' + text + "</span>") + "</li>";
   }).join("");

@@ -93,7 +93,7 @@
   fill("gift-grid", A.gifts, function (g) {
     var amount = "₹" + Number(g.price).toLocaleString("en-IN");
     return '<div class="col-6 col-md-4 col-lg-3"><div class="tile static"><img src="assets/images/gifts/' + esc(g.id) + '.jpg" alt="' + esc(g.name) + '" width="600" height="600" loading="lazy">' +
-      '<div class="body"><h3>' + esc(g.name) + "</h3><span><span class=\"price\">" + (g.upTo ? amount + " to ₹" + esc(g.upTo) : "From " + amount) + "</span>" +
+      '<div class="body"><h3>' + esc(g.name) + "</h3><span><span class=\"price\">" + "From " + amount + "</span>" +
       (g.sample ? ' <span class="tag-sample">sample</span>' : "") + '</span><div class="mt-auto d-grid">' + pick("gift", g.name, "Order", g.name) + "</div></div></div></div>";
   });
   fill("polaroid-prices", A.polaroid, function (r) {

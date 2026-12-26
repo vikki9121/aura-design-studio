@@ -57,25 +57,22 @@
   var T = window.AURA.banner;
   if (T && T.enabled && T.messages.length) {
     var list = T.messages.map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("");
+    // The phone number travels with the announcements, and can be tapped to call.
+    var call = function (hidden) {
+      return isSet(B.phone) ? '<li><a href="tel:' + esc(String(B.phone).replace(/[^\d+]/g, "")) + '"' + (hidden ? ' tabindex="-1"' : "") + ">Contact us: " + esc(B.phone) + "</a></li>" : "";
+    };
     var strip = document.createElement("div");
     strip.className = "ticker";
     strip.setAttribute("role", "region");
     strip.setAttribute("aria-label", "Announcements");
     // The second copy makes the loop seamless and is hidden from screen readers.
-    strip.innerHTML = '<div class="ticker-window"><div class="ticker-track"><ul>' + list + '</ul><ul aria-hidden="true">' + list + "</ul></div></div>" +
+    strip.innerHTML = '<div class="ticker-window"><div class="ticker-track"><ul>' + call() + list + '</ul><ul aria-hidden="true">' + call(true) + list + "</ul></div></div>" +
       '<button type="button" class="ticker-pause" aria-label="Pause announcements" aria-pressed="false"></button>';
     header.parentNode.insertBefore(strip, header);
     strip.querySelector("button").addEventListener("click", function () {
       var paused = strip.classList.toggle("paused");
       this.setAttribute("aria-pressed", String(paused));
     });
-  }
-
-  if (isSet(B.phone)) {
-    var call = document.createElement("p");
-    call.className = "call-strip";
-    call.innerHTML = 'Contact us: <a href="tel:' + esc(String(B.phone).replace(/[^\d+]/g, "")) + '">' + esc(B.phone) + "</a>";
-    document.body.insertBefore(call, document.querySelector(".ticker") || header);
   }
 
   var drawer = document.createElement("div");

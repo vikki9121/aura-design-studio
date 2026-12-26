@@ -232,22 +232,22 @@ window.AURA = {
   ],
 
   /* ---------- Photo gifts ----------
-     Card images are assets/images/gifts/<id>.jpg. price is the starting price, upTo the highest. */
+     Card images are assets/images/gifts/<id>.jpg. price is the starting price. */
   gifts: [
-    { id: "frames",       name: "Photo Frames",            price: 249, upTo: "3,199",  sample: false },
-    { id: "prints",       name: "Photo Prints",            price: 10,  upTo: "100+",   sample: false },
-    { id: "mugs",         name: "Photo Mugs",              price: 199, upTo: "399",    sample: false },
-    { id: "keychains",    name: "Key Chains",              price: 99,  upTo: "299",    sample: false },
-    { id: "crystal",      name: "Photo Crystal",           price: 399, upTo: "2,500+", sample: false },
-    { id: "wooden",       name: "Wooden Frame (Laser)",    price: 399, upTo: "1,500+", sample: false },
-    { id: "mirror",       name: "Magic Mirrors",           price: 399, upTo: "1,200+", sample: false },
-    { id: "caricature",   name: "Caricature Cutouts",      price: 399, upTo: "1,000+", sample: false },
-    { id: "clock",        name: "Photo Clocks",            price: 499, upTo: "1,200+", sample: false },
-    { id: "music",        name: "Spotify Frames",          price: 399, upTo: "1,500+", sample: false },
-    { id: "photo-lights", name: "Home Decor Photo Lights", price: 499, upTo: "1,500+", sample: false },
+    { id: "frames",       name: "Photo Frames",            price: 249, sample: false },
+    { id: "prints",       name: "Photo Prints",            price: 10,  sample: false },
+    { id: "mugs",         name: "Photo Mugs",              price: 199, sample: false },
+    { id: "keychains",    name: "Key Chains",              price: 99,  sample: false },
+    { id: "crystal",      name: "Photo Crystal",           price: 399, sample: false },
+    { id: "wooden",       name: "Wooden Frame (Laser)",    price: 399, sample: false },
+    { id: "mirror",       name: "Magic Mirrors",           price: 399, sample: false },
+    { id: "caricature",   name: "Caricature Cutouts",      price: 399, sample: false },
+    { id: "clock",        name: "Photo Clocks",            price: 499, sample: false },
+    { id: "music",        name: "Spotify Frames",          price: 399, sample: false },
+    { id: "photo-lights", name: "Home Decor Photo Lights", price: 499, sample: false },
     { id: "clip-lights",  name: "Polaroid Clip Lights (12 clips with LEDs)", price: 249, sample: false },
-    { id: "backcase",     name: "Phone Back Cases",        price: 199, upTo: "499",    sample: false },
-    { id: "backskin",     name: "Phone Back Skins",        price: 149, upTo: "399",    sample: false }
+    { id: "backcase",     name: "Phone Back Cases",        price: 199, sample: false },
+    { id: "backskin",     name: "Phone Back Skins",        price: 149, sample: false }
   ],
   // Polaroid prints: price for each photo by quantity ordered.
   polaroid: [

@@ -35,7 +35,7 @@ window.AURA = {
     { title: "One wall, many memories.", text: "Polaroid prints and clip lights that turn a plain wall into your story.",
       frames: [{ href: "gifts.html#polaroid", alt: "Photo wall with fairy lights" }, { href: "gifts.html#polaroid", alt: "Polaroid prints on a string of lights" }, { href: "gifts.html#polaroid", alt: "LED photo clip lights" }] },
     { title: "See it framed before you order.", text: "Add your photo, adjust it and check the preview on your own phone.",
-      frames: ["textured-black", "sparkle-border", { href: "gifts.html#polaroid", alt: "Photo wall with fairy lights" }] }
+      frames: [{ href: "gifts.html", alt: "Couple photo key chain" }, { href: "gifts.html", alt: "Printed photo key chains" }, { href: "gifts.html", alt: "Logo key chains for companies" }] }
   ],
 
   // Customer photos on the Home page. Show a photo only with the customer's permission.

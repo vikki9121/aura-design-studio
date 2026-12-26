@@ -11,10 +11,14 @@
   U.product = function (id) { return A.frames.filter(function (p) { return p.id === id; })[0]; };
   U.card = function (p, column, heading) {
     var h = heading || "h3";
-    return '<div class="' + column + '"><a class="tile" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+    // A card with a "size" shows that size and its price, and opens with the size chosen.
+    var price = p.size ? p.prices[p.size] : null;
+    var line = p.size ? esc(p.size.replace("x", " × ")) + " in · " + (price != null ? money(price) : "Price on enquiry") : "From " + money(minPrice(p));
+    var link = "product.html?id=" + encodeURIComponent(p.id) + (price != null ? "&size=" + encodeURIComponent(p.size) : "");
+    return '<div class="' + column + '"><a class="tile" href="' + link + '">' +
       '<img src="assets/images/frames/product-' + esc(p.id) + '.jpg" alt="' + esc(p.name) + '" width="800" height="1000" loading="lazy">' +
       '<span class="body"><' + h + ' class="h3 mb-0">' + esc(p.name) + "</" + h + ">" +
-      '<span><span class="price">From ' + money(minPrice(p)) + "</span>" + U.sampleTag(p) + "</span>" +
+      '<span><span class="price">' + line + "</span>" + U.sampleTag(p) + "</span>" +
       '<span class="go">Customise</span></span></a></div>';
   };
 

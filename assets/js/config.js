@@ -100,8 +100,7 @@ window.AURA = {
     { id: "collage",     name: "Collage" },
     { id: "wedding",     name: "Wedding" },
     { id: "baby",        name: "Baby" },
-    { id: "celebration", name: "Birthday & Anniversary" },
-    { id: "devotional",  name: "Devotional" }
+    { id: "celebration", name: "Birthday & Anniversary" }
   ],
 
   // Frame sizes in inches, written as portrait (w is the shorter side).
@@ -121,6 +120,7 @@ window.AURA = {
 
   /*
     One entry per product.
+      size   : size printed on the card, e.g. "12x18". "16x24" style values with no price show "Price on enquiry"
       prices : price in rupees for each size offered (size names from "sizes")
       sample : true shows a "sample" label. Set false once the prices are real.
       frame  : frame colour shown in the preview
@@ -129,30 +129,27 @@ window.AURA = {
     The card image is assets/images/frames/product-<id>.jpg
   */
   frames: [
-    { id: "textured-black", name: "Textured Black Frame", category: "single", featured: true,
+    { id: "textured-black", name: "Textured Black Frame", category: "single", size: "6x8", featured: true,
       text: "A raised block pattern in glossy black. The preview shows the colour, not the texture.", frame: "#121212", mat: 0, grid: [1, 1],
       sample: false, prices: FRAME_PRICES },
-    { id: "sparkle-border", name: "Sparkle Border Frame", category: "wedding", featured: true,
+    { id: "sparkle-border", name: "Sparkle Border Frame", category: "wedding", size: "8x12", featured: true,
       text: "A speckled dark border for wedding and function portraits. The preview shows the colour, not the sparkle.", frame: "#2b2733", mat: 0, grid: [1, 1],
       sample: false, prices: FRAME_PRICES },
-    { id: "classic-black", name: "Classic Black Frame", category: "single", featured: true,
+    { id: "classic-black", name: "Classic Black Frame", category: "single", size: "10x12", featured: true,
       text: "One photo in a clean black frame.", frame: "#141414", mat: 0, grid: [1, 1],
       sample: false, prices: FRAME_PRICES },
-    { id: "collage-memories", name: "Memories Collage", category: "collage", featured: true,
+    { id: "collage-memories", name: "Memories Collage", category: "collage", size: "12x18", featured: true,
       text: "Four photos together in one frame.", frame: "#141414", mat: 0.5, grid: [2, 2],
       sample: false, prices: sizes("12x15", "12x18", "16x20", "18x24", "20x30") },
-    { id: "wedding-keepsake", name: "Wedding Keepsake", category: "wedding",
-      text: "A wide white border for your wedding portrait.", frame: "#b8912f", mat: 1.2, grid: [1, 1],
-      sample: false, prices: sizes("12x18", "16x20", "18x24", "20x30", "30x40") },
-    { id: "baby-first-year", name: "Baby First Year", category: "baby",
+    { id: "baby-first-year", name: "Baby First Year", category: "baby", size: "16x24",
       text: "Six moments from the first year.", frame: "#f1ede4", mat: 0.4, grid: [2, 3],
       sample: false, prices: sizes("12x18", "16x20", "18x24") },
-    { id: "celebration-moments", name: "Celebration Moments", category: "celebration",
+    { id: "celebration-moments", name: "Celebration Moments", category: "celebration", size: "20x30",
       text: "Two photos for birthdays and anniversaries.", frame: "#141414", mat: 0.6, grid: [1, 2],
-      sample: false, prices: sizes("8x12", "12x18", "16x20", "18x24") },
-    { id: "devotional-wood", name: "Devotional Wood Frame", category: "devotional",
-      text: "Your devotional picture in a warm wood-colour frame.", frame: "#6b3f1f", mat: 0, grid: [1, 1],
-      sample: false, prices: sizes("6x8", "8x10", "8x12", "12x15", "12x18", "16x20") }
+      sample: false, prices: sizes("8x12", "12x18", "16x20", "18x24", "20x30") },
+    { id: "wedding-keepsake", name: "Wedding Keepsake", category: "wedding", size: "30x40",
+      text: "A wide white border for your wedding portrait.", frame: "#b8912f", mat: 1.2, grid: [1, 1],
+      sample: false, prices: sizes("12x18", "16x20", "18x24", "20x30", "30x40") }
   ],
 
   /* ---------- Events ----------

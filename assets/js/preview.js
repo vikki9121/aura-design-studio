@@ -33,6 +33,13 @@
   $("crumb").textContent = product.name;
   $("name").textContent = product.name;
   $("text").textContent = product.text;
+  // Links to the other designs, so a customer who came straight here can switch.
+  $("text").insertAdjacentHTML("afterend", '<nav class="design-switch" aria-label="Frame design">' + A.frames.map(function (f) {
+    return '<a class="chip" href="product.html?id=' + encodeURIComponent(f.id) + '"' + (f.id === product.id ? ' aria-current="page"' : "") + ">" + window.AuraUtil.esc(f.name) + "</a>";
+  }).join("") + "</nav>");
+  // Slide the row so the design being customised is in view.
+  var sw = document.querySelector(".design-switch"), on = sw.querySelector("[aria-current]");
+  sw.scrollLeft += on.getBoundingClientRect().left - sw.getBoundingClientRect().left;
   $("file").multiple = total > 1;
   $("upload-label").textContent = total > 1 ? "Add " + total + " photos" : "Add your photo";
 

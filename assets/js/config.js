@@ -48,13 +48,13 @@ window.AURA = {
   // Customer feedback on testimonials.html. Only real words, shown with the customer's permission.
   // stars: 0 hides the stars.
   reviews: [
+    {"image": "assets/images/reviews/rey.jpg", "name": "Rey", "service": "", "stars": 5, "quote": "Amazing experience! Will definitely order again."},
     {"image": "assets/images/reviews/lakshmi.jpg", "name": "Lakshmi", "service": "", "stars": 0, "quote": "Viki, you’re incredible! Thank you so much. Exactly what I was expecting happened today.\n\nWithout you, this wouldn’t have been possible. Your work is so clean and professional—the picture quality is amazing and absolutely phenomenal.\n\nAnd on top of all that, the note card was simply beautiful. Every little detail reflected your care and effort. I truly appreciate everything you did. Thank you once again!"},
     {"image": "assets/images/reviews/neha.jpg", "name": "Neha", "service": "Photo Frames", "stars": 0, "quote": "The photo frame quality was excellent! The finishing was neat, and the final product looked even better than expected. Really happy with the experience."},
     {"image": "assets/images/reviews/maddy.jpg", "name": "Maddy", "service": "Event Photography", "stars": 5, "quote": "Amazing photography and beautiful captures. Every special moment was covered perfectly. Very friendly and professional service."},
     {"image": "assets/images/reviews/rupak.jpg", "name": "Rupak", "service": "", "stars": 5, "quote": "Really loved the photo frame! The quality and finishing were excellent. Very happy with the purchase."},
     {"image": "assets/images/reviews/senthil.jpg", "name": "Senthil", "service": "", "stars": 0, "quote": "Beautiful photos and great coverage. Every special moment was captured perfectly. Highly recommended!"},
     {"image": "assets/images/reviews/kavitha.jpg", "name": "Kavitha", "service": "", "stars": 5, "quote": "Amazing video editing! The music, transitions and final output were exactly what I expected."},
-    {"image": "assets/images/reviews/rey.jpg", "name": "Rey", "service": "", "stars": 0, "quote": "Amazing experience! Will definitely order again."},
     {"image": "assets/images/reviews/vasigaran.jpg", "name": "Vasigaran", "service": "", "stars": 0, "quote": "Smooth ordering process and timely delivery."}
   ],
 

@@ -71,6 +71,13 @@
     });
   }
 
+  if (isSet(B.phone)) {
+    var call = document.createElement("p");
+    call.className = "call-strip";
+    call.innerHTML = 'Contact us: <a href="tel:' + esc(String(B.phone).replace(/[^\d+]/g, "")) + '">' + esc(B.phone) + "</a>";
+    document.body.insertBefore(call, document.querySelector(".ticker") || header);
+  }
+
   var drawer = document.createElement("div");
   drawer.className = "offcanvas offcanvas-end";
   drawer.id = "menu";
@@ -85,10 +92,10 @@
   var contact = [
     ["Phone", B.phone, "tel:" + String(B.phone).replace(/[^\d+]/g, "")],
     ["WhatsApp", B.whatsapp, waLink("Hello " + B.name)],
-    ["Email", B.email, "mailto:" + B.email],
-    ["Instagram", B.instagram, "https://www.instagram.com/" + encodeURIComponent(B.instagram) + "/"],
+  ].concat([].concat(B.email).map(function (m) { return ["Email", m, "mailto:" + m]; }),
+    [].concat(B.instagram).map(function (h) { return ["Instagram", h, "https://www.instagram.com/" + encodeURIComponent(h) + "/"]; }), [
     ["Address", B.address, ""]
-  ].map(function (c) {
+  ]).map(function (c) {
     var text = esc(c[0] + ": " + c[1]);
     return "<li>" + (isSet(c[1]) && c[2] ? '<a href="' + esc(c[2]) + '">' + text + "</a>" : '<span class="d-inline-block py-2">' + text + "</span>") + "</li>";
   }).join("");
@@ -161,10 +168,10 @@
   if (page === "index.html") {
     var data = { "@context": "https://schema.org", "@type": "LocalBusiness", name: B.name, description: B.tagline };
     if (isSet(B.phone)) data.telephone = B.phone;
-    if (isSet(B.email)) data.email = B.email;
+    if (isSet([].concat(B.email)[0])) data.email = [].concat(B.email)[0];
     if (isSet(B.address)) data.address = B.address;
     if (isSet(B.siteUrl)) data.url = B.siteUrl;
-    if (isSet(B.instagram)) data.sameAs = ["https://www.instagram.com/" + B.instagram + "/"];
+    if (isSet([].concat(B.instagram)[0])) data.sameAs = [].concat(B.instagram).map(function (h) { return "https://www.instagram.com/" + h + "/"; });
     var ld = document.createElement("script");
     ld.type = "application/ld+json";
     ld.textContent = JSON.stringify(data);

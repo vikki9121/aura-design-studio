@@ -21,8 +21,8 @@ window.AURA = {
     slogan: "Feel the aura of creativity",
     phone: "+91 80561 02342",
     whatsapp: "+91 80561 02342",   // digits only with country code, e.g. 91 followed by 10 digits
-    email: "[Email address]",
-    instagram: "[Instagram username]", // without @
+    email: ["auradesignstudio14@gmail.com", "chennaigifts28@gmail.com"],
+    instagram: ["aura_design_studio._", "aura_design_studios_"], // usernames without @
     address: "[Studio address]",
     siteUrl: "https://vikki9121.github.io/aura-design-studio"                      // e.g. "https://your-domain" once you have it
   },
@@ -34,7 +34,7 @@ window.AURA = {
       frames: ["textured-black", "sparkle-border", "classic-black"] },
     { title: "One wall, many memories.", text: "Polaroid prints and clip lights that turn a plain wall into your story.",
       frames: [{ href: "gifts.html#polaroid", alt: "Photo wall with fairy lights" }, { href: "gifts.html#polaroid", alt: "Polaroid prints on a string of lights" }, { href: "gifts.html#polaroid", alt: "LED photo clip lights" }] },
-    { title: "See it framed before you order.", text: "Add your photo, adjust it and check the preview on your own phone.",
+    { title: "Carry Your Memories Everywhere.", text: "Photo key chains made from your own pictures, for couples, friends and companies.",
       frames: [{ href: "gifts.html", alt: "Couple photo key chain" }, { href: "gifts.html", alt: "Printed photo key chains" }, { href: "gifts.html", alt: "Logo key chains for companies" }] }
   ],
 

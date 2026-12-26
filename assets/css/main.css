@@ -315,3 +315,7 @@ fieldset:disabled { opacity: .5; }
 @media (min-width: 992px) { .site-header .brand { white-space: nowrap; } }
 @media (min-width: 1200px) and (max-width: 1399.98px) { .nav-main a { padding: 0 .4rem; font-size: .9rem; } }
 .price-table { margin-inline: auto; }
+
+/* Phone line at the very top */
+.call-strip { margin: 0; text-align: center; font-size: .9rem; background: var(--aura-bg); border-bottom: 1px solid var(--aura-line); color: var(--aura-muted); }
+.call-strip a { display: inline-block; padding: .5rem .35rem; color: var(--aura-gold); font-weight: 700; text-decoration: none; }

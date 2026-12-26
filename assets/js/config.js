@@ -31,7 +31,7 @@ window.AURA = {
   // Pictures are assets/images/home/hang-<slide>-<position>.jpg
   heroSlides: [
     { title: "Your best moments, framed to stay.", text: "Custom photo frames made from your own pictures. We also cover functions, edit videos and design posters.",
-      frames: ["textured-black", "sparkle-border", { href: "gifts.html", alt: "Photo key chain" }] },
+      frames: ["textured-black", "sparkle-border", "classic-black"] },
     { title: "One wall, many memories.", text: "Polaroid prints and clip lights that turn a plain wall into your story.",
       frames: [{ href: "gifts.html#polaroid", alt: "Photo wall with fairy lights" }, { href: "gifts.html#polaroid", alt: "Polaroid prints on a string of lights" }, { href: "gifts.html#polaroid", alt: "LED photo clip lights" }] },
     { title: "See it framed before you order.", text: "Add your photo, adjust it and check the preview on your own phone.",

@@ -276,3 +276,15 @@ fieldset:disabled { opacity: .5; }
 .wall-poster span { position: absolute; top: 0; left: 0; padding: 0 .25rem; background: var(--aura-bg); color: var(--aura-text); font-size: .7rem; }
 .form-check { min-height: 44px; display: flex; align-items: center; gap: .5rem; }
 .form-check .form-check-input { width: 1.35rem; height: 1.35rem; margin-top: 0; }
+
+/* Phones: short footer with links in rows */
+@media (max-width: 575.98px) {
+  .site-footer { padding-block: 1.25rem 1rem; font-size: .875rem; }
+  .site-footer .row { --bs-gutter-y: .5rem; }
+  .site-footer .col-6 { width: 100%; }
+  .site-footer h2 { font-size: .875rem; margin-bottom: 0; }
+  .site-footer ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+  .site-footer li a, .site-footer li span { min-height: 36px; }
+  .site-footer .col-12:first-child p:not(.brand):not(.text-gold) { display: none; }
+  .site-footer .mt-4 { margin-top: .75rem !important; }
+}

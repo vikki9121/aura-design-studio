@@ -93,6 +93,8 @@
     return "<li>" + (isSet(c[1]) && c[2] ? '<a href="' + esc(c[2]) + '">' + text + "</a>" : '<span class="d-inline-block py-2">' + text + "</span>") + "</li>";
   }).join("");
 
+  var footerContact = contact.replace(/<li><span[^>]*>[^<]*<\/span><\/li>/g, "");
+
   var footer = document.getElementById("site-footer");
   footer.className = "site-footer";
   footer.innerHTML =
@@ -100,7 +102,7 @@
       '<div class="col-12 col-lg-4"><p class="brand mb-2"><img src="assets/images/brand/logo-mark.png" alt="" width="40" height="40">' + esc(B.name) + '</p><p class="text-gold mb-1">' + esc(B.slogan) + "</p><p>" + esc(B.tagline) + ".</p></div>" +
       '<div class="col-6 col-lg-2"><h2>Services</h2>' + items(NAV.slice(1, 6)) + "</div>" +
       '<div class="col-6 col-lg-2"><h2>Help</h2>' + items([["about.html", "About"], ["contact.html", "Contact"]].concat(HELP)) + "</div>" +
-      '<div class="col-12 col-lg-4"><h2>Contact</h2><ul class="text-break">' + contact + "</ul></div>" +
+      '<div class="col-12 col-lg-4"><h2>Contact</h2><ul class="text-break">' + footerContact + "</ul></div>" +
     '</div><p class="mt-4 mb-0 small">&copy; ' + new Date().getFullYear() + " " + esc(B.name) + "</p></div>";
 
   var bar = document.createElement("nav");

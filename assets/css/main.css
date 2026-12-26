@@ -262,7 +262,7 @@ fieldset:disabled { opacity: .5; }
 .table { --bs-table-bg: transparent; --bs-table-color: var(--aura-text); }
 .table th, .table td { padding-block: .85rem; }
 #polaroid { scroll-margin-top: 68px; }
-@media (min-width: 992px) and (max-width: 1199.98px) { .nav-main a { padding: 0 .4rem; font-size: .9rem; } .site-header .brand { font-size: .95rem; } }
+@media (min-width: 992px) and (max-width: 1199.98px) { .nav-main a { padding: 0 .25rem; font-size: .78rem; white-space: nowrap; } .site-header .brand { font-size: .95rem; } }
 
 /* Movie posters and wall planner */
 .poster-img { aspect-ratio: 827 / 1169; object-fit: cover; }
@@ -298,3 +298,20 @@ fieldset:disabled { opacity: .5; }
 .review small { color: var(--aura-muted); }
 .review .stars { color: var(--aura-gold); letter-spacing: .1em; }
 .review blockquote { margin: 0; white-space: pre-line; color: var(--aura-muted); }
+
+/* Price list */
+.price-table { max-width: 640px; border: 1px solid var(--aura-line); border-radius: .5rem; }
+.price-table th, .price-table td { padding: .75rem 1rem; }
+.design { display: grid; grid-template-columns: 72px 1fr; gap: .75rem; align-content: start; height: 100%; padding: 1rem; background: var(--aura-surface); border: 1px solid var(--aura-line); border-radius: .5rem; }
+.design img { width: 72px; height: 90px; object-fit: cover; border-radius: .25rem; }
+.design h3 { font-size: 1.05rem; }
+.design h3 a { color: var(--aura-text); text-decoration: none; }
+.design p { margin: 0; color: var(--aura-muted); font-size: .875rem; }
+.design ul { grid-column: 1 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.design li a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: .35rem .6rem; border: 1px solid var(--aura-line); border-radius: .375rem; color: var(--aura-muted); text-decoration: none; font-size: .8rem; }
+.design li strong { color: var(--aura-gold); font-size: .95rem; }
+.design li a:hover { border-color: var(--aura-gold); }
+@media (min-width: 1200px) { .nav-main a { white-space: nowrap; } }
+@media (min-width: 992px) { .site-header .brand { white-space: nowrap; } }
+@media (min-width: 1200px) and (max-width: 1399.98px) { .nav-main a { padding: 0 .4rem; font-size: .9rem; } }
+.price-table { margin-inline: auto; }

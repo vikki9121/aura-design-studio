@@ -19,7 +19,7 @@
 
   var NAV = [
     ["index.html", "Home"], ["photo-frames.html", "Photo Frames"], ["events.html", "Events"],
-    ["editing.html", "Video Editing"], ["posters.html", "Posters"], ["gifts.html", "Photo Gifts"], ["testimonials.html", "Reviews"], ["about.html", "About"], ["contact.html", "Contact"]
+    ["editing.html", "Video Editing"], ["posters.html", "Posters"], ["gifts.html", "Photo Gifts"], ["price-list.html", "Price List"], ["testimonials.html", "Reviews"], ["about.html", "About"], ["contact.html", "Contact"]
   ];
   var HELP = [["faq.html", "FAQ"], ["shipping.html", "Shipping"], ["returns.html", "Returns"], ["privacy.html", "Privacy"], ["terms.html", "Terms"]];
   var page = location.pathname.split("/").pop() || "index.html";
@@ -101,7 +101,7 @@
     '<div class="container"><div class="row g-4">' +
       '<div class="col-12 col-lg-4"><p class="brand mb-2"><img src="assets/images/brand/logo-mark.png" alt="" width="40" height="40">' + esc(B.name) + '</p><p class="text-gold mb-1">' + esc(B.slogan) + "</p><p>" + esc(B.tagline) + ".</p></div>" +
       '<div class="col-6 col-lg-2"><h2>Services</h2>' + items(NAV.slice(1, 6)) + "</div>" +
-      '<div class="col-6 col-lg-2"><h2>Help</h2>' + items([["about.html", "About"], ["testimonials.html", "Reviews"], ["contact.html", "Contact"]].concat(HELP)) + "</div>" +
+      '<div class="col-6 col-lg-2"><h2>Help</h2>' + items([["about.html", "About"], ["price-list.html", "Price List"], ["testimonials.html", "Reviews"], ["contact.html", "Contact"]].concat(HELP)) + "</div>" +
       '<div class="col-12 col-lg-4"><h2>Contact</h2><ul class="text-break">' + footerContact + "</ul></div>" +
     '</div><p class="mt-4 mb-0 small">&copy; ' + new Date().getFullYear() + " " + esc(B.name) + "</p></div>";
 

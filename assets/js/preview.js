@@ -19,7 +19,8 @@
   var MAX_SIDE = 2400;       // larger photos are scaled down to keep phones responsive
   var LOW_DPI = 150;
   var sizeKeys = Object.keys(product.prices);
-  var state = { size: sizeKeys[0], orientation: "portrait", slot: 0, slots: [] };
+  var wanted = new URLSearchParams(location.search).get("size");
+  var state = { size: sizeKeys.indexOf(wanted) > -1 ? wanted : sizeKeys[0], orientation: "portrait", slot: 0, slots: [] };
   var total = product.grid[0] * product.grid[1];
   for (var i = 0; i < total; i++) state.slots.push(null);
 
@@ -36,7 +37,7 @@
   $("upload-label").textContent = total > 1 ? "Add " + total + " photos" : "Add your photo";
 
   $("sizes").innerHTML = sizeKeys.map(function (k, n) {
-    return '<input type="radio" class="choice-input" name="size" id="size-' + esc(k) + '" value="' + esc(k) + '"' + (n ? "" : " checked") + ">" +
+    return '<input type="radio" class="choice-input" name="size" id="size-' + esc(k) + '" value="' + esc(k) + '"' + (k === state.size ? " checked" : "") + ">" +
       '<label class="choice" for="size-' + esc(k) + '"><span>' + esc(A.sizes[k].label) + "</span><strong>" + U.money(product.prices[k]) + "</strong></label>";
   }).join("");
 

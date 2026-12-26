@@ -164,8 +164,8 @@ window.AURA = {
     { name: "Reception Videography", price: 10000, sample: false, items: ["Full video coverage", "1 to 2 hour edited video", "Delivered on a pen drive"] }
   ],
   eventGallery: [
-    { n: 1, type: "marriage" }, { n: 2, type: "marriage" }, { n: 3, type: "reception" }, { n: 4, type: "engagement" },
-    { n: 5, type: "birthday" }, { n: 6, type: "babyshower" }, { n: 7, type: "reception" }, { n: 8, type: "other" }
+    { n: 1, type: "marriage" }, { n: 5, type: "birthday" },
+    { n: 6, type: "other" }, { n: 8, type: "birthday" }
   ],
 
   /* ---------- Video and Instagram editing ----------

@@ -178,9 +178,7 @@ window.AURA = {
     { n: 6, type: "other" }, { n: 8, type: "birthday" }
   ],
 
-  /* ---------- Video and Instagram editing ----------
-     Sample images are assets/images/editing/sample-<number>.jpg
-     link: paste the address of the finished video to make the card open it. */
+  /* ---------- Video and Instagram editing ---------- */
   editingServices: [
     { name: "Instagram Reels",      text: "Short vertical videos cut to the beat, with text and transitions.", price: null },
     { name: "Function Highlights",  text: "A short highlight film from your wedding or function footage.", price: null },
@@ -188,12 +186,6 @@ window.AURA = {
     { name: "Invitation Videos",    text: "Animated invitations to share on WhatsApp.", price: null },
     { name: "Business Promos",      text: "Short promotional videos for shops and services.", price: null },
     { name: "YouTube Editing",      text: "Cuts, captions and thumbnails for your channel.", price: null }
-  ],
-  editingSamples: [
-    { n: 1, title: "Wedding reel", link: "" },
-    { n: 2, title: "Birthday highlight", link: "" },
-    { n: 3, title: "Invitation video", link: "" },
-    { n: 4, title: "Shop promo", link: "" }
   ],
 
   /* ---------- Movie and series posters ----------

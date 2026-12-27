@@ -68,14 +68,6 @@
     return '<div class="col-sm-6 col-lg-4"><div class="tile static"><div class="body"><h3>' + esc(s.name) + "</h3><p>" + esc(s.text) + "</p>" + price(s) +
       '<div class="mt-auto d-grid">' + pick("service", s.name, "Enquire", s.name) + "</div></div></div></div>";
   });
-  fill("edit-samples", A.editingSamples, function (s) {
-    var inner = '<img src="assets/images/editing/sample-' + s.n + '.jpg" alt="' + esc(s.title) + ' sample" width="720" height="1280" loading="lazy">' +
-      '<span class="body"><h3 class="mb-0">' + esc(s.title) + "</h3>" +
-      (/^https:\/\//.test(s.link) ? '<span class="go">Watch</span>' : '<p class="small">Sample coming soon</p>') + "</span>";
-    return '<div class="col-6 col-lg-3">' + (/^https:\/\//.test(s.link)
-      ? '<a class="tile" href="' + esc(s.link) + '" target="_blank" rel="noopener">' + inner + "</a>"
-      : '<div class="tile static">' + inner + "</div>") + "</div>";
-  });
   options("f-service", A.editingServices.map(function (s) { return s.name; }));
 
   /* ---------- Posters ---------- */

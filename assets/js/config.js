@@ -192,7 +192,7 @@ window.AURA = {
      Add images to assets/images/posters/movies/<category id>/ then run: python tools/add_posters.py
      prices: rupees per poster. null shows "Price on enquiry". */
   posterShop: {
-    prices: { A4: null, A3: null },
+    prices: { A5: null, A4: null, A3: null },
     max: 50,
     categories: [
       { id: "tamil", name: "Tamil Movies" },

@@ -1,10 +1,10 @@
-/* Movie and series posters: pick, choose A4 or A3, optionally plan a wall, order on WhatsApp. */
+/* Movie and series posters: pick, choose A5, A4 or A3, optionally plan a wall, order on WhatsApp. */
 (function () {
   "use strict";
   var A = window.AURA, U = window.AuraUtil, esc = U.esc, S = A.posterShop;
   var $ = function (id) { return document.getElementById(id); };
   var BASE = "assets/images/posters/movies/";
-  var SIZES = { A4: { w: 8.27, h: 11.69 }, A3: { w: 11.69, h: 16.54 } };
+  var SIZES = { A5: { w: 5.83, h: 8.27 }, A4: { w: 8.27, h: 11.69 }, A3: { w: 11.69, h: 16.54 } };
   var src = function (file) { return BASE + file.split("/").map(encodeURIComponent).join("/"); };
 
   var library = (window.POSTER_LIST || []).map(function (p) { return { id: p.file, name: p.name, category: p.category, url: src(p.file) }; });
@@ -34,15 +34,25 @@
   /* ---------- Library ---------- */
   var cats = [{ id: "all", name: "All" }].concat(S.categories);
   $("movie-filters").innerHTML = cats.map(function (c) { return '<button type="button" class="chip" data-id="' + esc(c.id) + '">' + esc(c.name) + "</button>"; }).join("");
-  $("size-prices").textContent = "A4: " + priceText("A4") + ". A3: " + priceText("A3") + ".";
+  $("size-prices").textContent = Object.keys(SIZES).every(function (k) { return S.prices[k] == null; })
+    ? "Prices on enquiry." : Object.keys(SIZES).map(function (k) { return k + ": " + priceText(k) + "."; }).join(" ");
+
+  // Once a poster is picked, its card shows minus, the count and plus.
+  var stepper = function (p, n) {
+    var button = function (attr, sign, label) {
+      return '<button type="button" class="btn btn-gold" ' + attr + '="' + esc(p.id) + '" aria-label="' + label + " " + esc(p.name) + '">' + sign + "</button>";
+    };
+    return '<div class="qty-step mt-auto">' + button("data-sub", "&minus;", "Remove one") + "<output>" + n + "</output>" + button("data-add", "+", "Add one more") + "</div>";
+  };
 
   var drawLibrary = function () {
     var list = library.filter(function (p) { return category === "all" || p.category === category; });
     $("movie-grid").innerHTML = list.slice(0, shown).map(function (p) {
       var n = picked.filter(function (x) { return x.id === p.id; }).length;
       return '<div class="col-6 col-md-4 col-lg-3"><div class="tile static"><img class="poster-img" src="' + esc(p.url) + '" alt="' + esc(p.name) + ' poster" loading="lazy">' +
-        '<div class="body"><h3>' + esc(p.name) + '</h3><button type="button" class="btn ' + (n ? "btn-gold" : "btn-line") + ' mt-auto" data-add="' + esc(p.id) + '" aria-label="Add ' + esc(p.name) + '">' +
-        (n ? "Added (" + n + ")" : "Add") + "</button></div></div></div>";
+        '<div class="body"><h3>' + esc(p.name) + "</h3>" + (n ? stepper(p, n) :
+          '<button type="button" class="btn btn-line mt-auto" data-add="' + esc(p.id) + '" aria-label="Add ' + esc(p.name) + '">Add</button>') +
+        "</div></div></div>";
     }).join("") || '<p class="text-muted-aura">No posters in this group yet. Message us the title you want.</p>';
     $("movie-more").hidden = list.length <= shown;
     $("movie-filters").querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.id === category)); });
@@ -78,14 +88,20 @@
   });
   $("movie-more").addEventListener("click", function () { shown += 12; drawLibrary(); });
   $("movie-grid").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-add]");
+    var b = e.target.closest("[data-add], [data-sub]");
     if (!b) return;
-    var p = find(b.dataset.add);
-    if (p && add(p)) {
-      changed();
-      var again = $("movie-grid").querySelector('[data-add="' + CSS.escape(p.id) + '"]');
-      if (again) again.focus();
-    }
+    var p = find(b.dataset.add || b.dataset.sub), attr = b.dataset.add ? "data-add" : "data-sub";
+    if (!p) return;
+    if (attr === "data-sub") {
+      var last = picked.filter(function (x) { return x.id === p.id; }).pop();
+      if (!last) return;
+      picked.splice(picked.indexOf(last), 1);
+      $("shop-note").textContent = "";
+    } else if (!add(p)) return;
+    changed();
+    var grid = $("movie-grid"), id = '="' + CSS.escape(p.id) + '"]';
+    var again = grid.querySelector("[" + attr + id) || grid.querySelector("[data-add" + id);
+    if (again) again.focus();
   });
   $("picked").addEventListener("change", function (e) {
     var item = pickedFrom(e.target);

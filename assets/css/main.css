@@ -319,3 +319,8 @@ fieldset:disabled { opacity: .5; }
 .design-switch { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .5rem; margin-bottom: 1rem; }
 .design-switch .chip { flex: none; display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .design-switch .chip[aria-current] { border-color: var(--aura-gold); color: var(--aura-gold); }
+
+/* Poster count control */
+.qty-step { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.qty-step .btn { min-width: 44px; min-height: 44px; padding-inline: .5rem; font-size: 1.25rem; line-height: 1; }
+.qty-step output { font-weight: 700; }

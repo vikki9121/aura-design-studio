@@ -37,10 +37,10 @@
         '<p class="small text-muted-aura mb-2 text-break">Photos: ' + esc((i.files || []).join(", ")) + "</p>" +
         '<p class="price mb-2">' + U.money(line) + U.sampleTag(p) + "</p>" +
         '<div class="d-flex flex-wrap gap-2 align-items-center">' +
-          '<div class="stepper" role="group" aria-label="Quantity for ' + label + '">' +
-            '<button type="button" data-act="less" aria-label="Decrease quantity"' + (i.qty <= 1 ? " disabled" : "") + ">−</button>" +
-            "<span>" + i.qty + "</span>" +
-            '<button type="button" data-act="more" aria-label="Increase quantity"' + (i.qty >= 20 ? " disabled" : "") + ">+</button></div>" +
+          '<div class="qty-step" role="group" aria-label="Quantity for ' + label + '">' +
+            '<button type="button" class="btn btn-gold" data-act="less" aria-label="Decrease quantity"' + (i.qty <= 1 ? " disabled" : "") + ">−</button>" +
+            "<output>" + i.qty + "</output>" +
+            '<button type="button" class="btn btn-gold" data-act="more" aria-label="Increase quantity"' + (i.qty >= 20 ? " disabled" : "") + ">+</button></div>" +
           '<button type="button" class="link-btn" data-act="remove">Remove</button>' +
           (thumb ? '<a class="link-btn" href="' + thumb + '" download="aura-preview-' + (n + 1) + '.jpg">Save preview</a>' : "") +
         "</div></div></li>";

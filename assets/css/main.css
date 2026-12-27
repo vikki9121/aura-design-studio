@@ -113,7 +113,7 @@ a.tile:hover, .tile:hover { transform: translateY(-4px); border-color: var(--aur
 fieldset:disabled { opacity: .5; }
 .breadcrumb a { display: inline-flex; align-items: center; min-height: 44px; }
 .breadcrumb-item { display: flex; align-items: center; }
-.qty { max-width: 7rem; }
+.qty { max-width: 3.5rem; height: 34px; min-height: 34px !important; padding: 0; text-align: center; appearance: textfield; }
 
 /* Filter chips and choices */
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -143,10 +143,6 @@ fieldset:disabled { opacity: .5; }
 .cart-line { display: grid; grid-template-columns: 96px 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid var(--aura-line); }
 .cart-line img { width: 96px; height: auto; }
 .cart-line h2 a { display: inline-flex; align-items: center; min-height: 44px; color: var(--aura-text); }
-.stepper { display: inline-flex; align-items: center; border: 1px solid var(--aura-line); border-radius: 4px; }
-.stepper button { width: 44px; height: 44px; background: none; border: 0; color: var(--aura-text); font-size: 1.25rem; }
-.stepper button:disabled { opacity: .35; }
-.stepper span { min-width: 2rem; text-align: center; }
 .link-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem; background: none; border: 0; color: var(--aura-gold); text-decoration: underline; }
 
 /* Services pages */
@@ -321,6 +317,8 @@ fieldset:disabled { opacity: .5; }
 .design-switch .chip[aria-current] { border-color: var(--aura-gold); color: var(--aura-gold); }
 
 /* Poster count control */
-.qty-step { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-.qty-step .btn { min-width: 44px; min-height: 44px; padding-inline: .5rem; font-size: 1.25rem; line-height: 1; }
-.qty-step output { font-weight: 700; }
+.qty-step { display: flex; align-items: center; justify-content: center; gap: .75rem; }
+.qty-step .btn { width: 34px; min-height: 34px; padding: 0; font-size: 1.1rem; line-height: 1; }
+.qty-step output { min-width: 1.5rem; text-align: center; font-weight: 700; }
+.qty-step .btn:disabled { opacity: .35; }
+.qty::-webkit-inner-spin-button, .qty::-webkit-outer-spin-button { appearance: none; margin: 0; }

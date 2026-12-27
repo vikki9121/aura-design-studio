@@ -286,6 +286,14 @@
     });
   });
 
+  /* ---------- Quantity ---------- */
+  document.querySelectorAll("[data-step]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var now = parseInt($("qty").value, 10) || 1;
+      $("qty").value = Math.min(20, Math.max(1, now + Number(b.dataset.step)));
+    });
+  });
+
   /* ---------- Save preview and add to cart ---------- */
   var snapshot = function (side, quality) {
     draw(true);

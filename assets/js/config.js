@@ -22,7 +22,7 @@ window.AURA = {
     phone: "+91 80561 02342",
     whatsapp: "+91 80561 02342",   // digits only with country code, e.g. 91 followed by 10 digits
     email: ["auradesignstudio14@gmail.com", "chennaigifts28@gmail.com"],
-    instagram: ["aura_digital_works_"], // usernames without @
+    instagram: ["aura_design_studios_", "aura_digital_works_"], // usernames without @
     address: "[Studio address]",
     siteUrl: "https://vikki9121.github.io/aura-design-studio"                      // e.g. "https://your-domain" once you have it
   },

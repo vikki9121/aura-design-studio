@@ -22,7 +22,7 @@ window.AURA = {
     phone: "+91 80561 02342",
     whatsapp: "+91 80561 02342",   // digits only with country code, e.g. 91 followed by 10 digits
     email: ["auradesignstudio14@gmail.com", "chennaigifts28@gmail.com"],
-    instagram: ["aura_design_studio._", "aura_design_studios_"], // usernames without @
+    instagram: ["aura_digital_works_"], // usernames without @
     address: "[Studio address]",
     siteUrl: "https://vikki9121.github.io/aura-design-studio"                      // e.g. "https://your-domain" once you have it
   },
@@ -87,10 +87,10 @@ window.AURA = {
 
   // Shown on the FAQ, Shipping and Returns pages.
   policy: {
-    deliveryAreas:  "[delivery areas]",
-    deliveryCharge: "[delivery charges]",
-    dispatchTime:   "[number of working days]",
-    reportWindow:   "[number of days]",
+    deliveryAreas:  "Chennai and other locations throughout Tamil Nadu",
+    deliveryCharge: "from ₹29, depending on your location (outstation courier charges may vary)",
+    dispatchTime:   "1–5 working days",
+    reportWindow:   "48 hours",
     advance:        "[advance and payment terms]",
     updated:        "[date approved]"
   },

@@ -202,7 +202,9 @@ window.AURA = {
       { id: "series", name: "Web Series" },
       { id: "classics", name: "Cult Classics" },
       { id: "artists", name: "Artists" },
-      { id: "songs", name: "Song Posters" }
+      { id: "songs", name: "Song Posters" },
+      { id: "sports", name: "Sports" },
+      { id: "leaders", name: "Leaders" }
     ]
   },
 

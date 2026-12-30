@@ -42,7 +42,10 @@ window.AURA = {
   // quote and name stay empty until a customer really says something: never write one for them.
   testimonials: [
     { image: "assets/images/home/customer-1.jpg", caption: "Wedding portrait in a sparkle border frame", quote: "", name: "" },
-    { image: "assets/images/home/customer-2.jpg", caption: "Friends photo in a textured black frame", quote: "", name: "" }
+    { image: "assets/images/home/customer-2.jpg", caption: "Friends photo in a textured black frame", quote: "", name: "" },
+    { image: "assets/images/home/customer-3.jpg", caption: "Dance portrait in a 16×24 frame", quote: "", name: "" },
+    { image: "assets/images/home/customer-4.jpg", caption: "Memorial portrait in a gold frame", quote: "", name: "" },
+    { image: "assets/images/home/customer-5.jpg", caption: "Family frame and photo calendar for a ceremony", quote: "", name: "" }
   ],
 
   // Customer feedback on testimonials.html. Only real words, shown with the customer's permission.
